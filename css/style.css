@@ -334,7 +334,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .timeline { position: relative; padding-left: 56px; }
 .timeline__rail { position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 2px; }
 .timeline__rail span { position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: linear-gradient(var(--lime), var(--violet)); border-radius: 2px; }
-.job { position: relative; display: grid; grid-template-columns: 290px 1fr; gap: 40px; padding: 36px; margin-bottom: 20px; }
+.job { position: relative; display: grid; grid-template-columns: 310px 1fr; gap: 40px; padding: 36px; margin-bottom: 20px; }
 .job:last-child { margin-bottom: 0; }
 .job__node {
   position: absolute; left: -56px; top: 40px; width: 32px; height: 32px; border-radius: 50%;
@@ -344,7 +344,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .job.is-active .job__node { border-color: var(--lime); color: var(--lime); box-shadow: 0 0 22px rgba(var(--lime-rgb), 0.4); }
 .job { overflow: visible; }
 .job__period { font: 500 12px var(--f-mono); color: var(--muted); }
-.job__company { font: 800 clamp(24px, 2.2vw, 32px)/1.08 var(--f-display); overflow-wrap: anywhere; letter-spacing: -0.03em; margin: 10px 0 6px; }
+.job__company { font: 800 clamp(24px, 2vw, 30px)/1.08 var(--f-display); overflow-wrap: break-word; letter-spacing: -0.03em; margin: 10px 0 6px; }
 .job__role { font: italic 400 22px/1.2 var(--f-serif); color: var(--lime); }
 .job__now { display: inline-flex; align-items: center; margin-top: 14px; font: 500 11px var(--f-mono); color: var(--lime); padding: 5px 10px; border-radius: 999px; background: rgba(var(--lime-rgb), 0.08); border: 1px solid rgba(var(--lime-rgb), 0.25); }
 .job__points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
