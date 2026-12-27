@@ -32,9 +32,7 @@ Drop these into `assets/photos/` (square crops look best). Until a file exists, 
 | `sih-2024.jpg` | Smart India Hackathon 2024 |
 | `acm-summer-school.jpg` | ACM India Summer School |
 | `pointblank.jpg` | Point Blank |
-| `aventus.jpg` | Aventus 3.0 |
-| `cellverse.jpg` | CellVerse |
-| `hacktofuture.jpg` | HackToFuture 2.0 |
+| `ckad.jpg` | CKAD certification |
 
 To add another polaroid, add an entry to `wins` in `data.js`.
 

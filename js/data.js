@@ -249,10 +249,8 @@ window.SITE = {
   wins: [
     { title: "Singapore-India Hackathon", year: "2026", detail: "1st · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", icon: "🏆" },
     { title: "Smart India Hackathon", year: "2025", detail: "Winner · Vestigo · NTRO PS25239", photo: "assets/photos/sih-2025.jpg", icon: "🥇" },
-    { title: "Aventus 3.0", year: "2025", detail: "Winner · DSCE national hackathon", photo: "assets/photos/aventus.jpg", icon: "⚔️" },
-    { title: "HackToFuture 2.0", year: "2024", detail: "Winner · SJEC Mangaluru", photo: "assets/photos/hacktofuture.jpg", icon: "🚀" },
-    { title: "CellVerse", year: "2025", detail: "Winner · CellStrat healthcare AI", photo: "assets/photos/cellverse.jpg", icon: "🧬" },
     { title: "Smart India Hackathon", year: "2024", detail: "Winner · PS1789 · Bhopal", photo: "assets/photos/sih-2024.jpg", icon: "🥇" },
+    { title: "CKAD", year: "2026", detail: "Certified Kubernetes Application Developer · CNCF", photo: "assets/photos/ckad.jpg", icon: "☸️" },
     { title: "ACM India Summer School", year: "2025", detail: "Top 40 in India · IIT Gandhinagar", photo: "assets/photos/acm-summer-school.jpg", icon: "🎓" },
     { title: "Point Blank", year: "Lead", detail: "Bengaluru's top tech community", photo: "assets/photos/pointblank.jpg", icon: "⚡" },
   ],
