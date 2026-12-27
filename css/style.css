@@ -190,7 +190,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
   margin: 0; font-family: var(--f-display); font-weight: 800;
   font-size: clamp(60px, 12.5vw, 190px); line-height: 0.86; letter-spacing: -0.045em;
 }
-.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.14em; }
 .hero__title .line--serif {
   font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em;
   color: transparent; -webkit-text-stroke: 1.2px var(--text);
@@ -252,6 +252,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .sec-idx::before { content: ""; width: 28px; height: 1px; background: currentColor; }
 .sec-title {
   margin: 18px 0 0; font: 700 clamp(44px, 7.2vw, 104px)/0.95 var(--f-display); letter-spacing: -0.035em;
+  padding-bottom: 0.1em; /* room for Syne descenders (g, y, p) below the tight line box */
 }
 .sec-title em { padding-right: 0.06em; }
 .sec-note { margin: 22px 0 0; color: var(--muted); max-width: 520px; }
@@ -529,7 +530,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
   background: radial-gradient(circle, rgba(var(--violet-rgb), 0.16), transparent 60%); pointer-events: none; z-index: -1;
 }
 .contact__title { margin: 24px 0 48px; font: 800 clamp(36px, 8.4vw, 128px)/0.94 var(--f-display); letter-spacing: -0.045em; }
-.contact__title .line { display: block; overflow: hidden; padding-bottom: 0.05em; }
+.contact__title .line { display: block; overflow: hidden; padding-bottom: 0.18em; margin-bottom: -0.13em; }
 .contact__title .line > span { display: inline-block; }
 .contact__row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .mail {
