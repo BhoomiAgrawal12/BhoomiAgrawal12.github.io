@@ -454,7 +454,10 @@
     ps.forEach((p, i) => {
       const jx = r(), jy = r();
       if (p.dataset.moved) return;
-      const c = i % cols, row = Math.floor(i / cols);
+      const row = Math.floor(i / cols);
+      // a shorter last row is centred instead of leaving a gap on the right
+      const inRow = Math.min(cols, ps.length - row * cols);
+      const c = (i % cols) + (cols - inRow) / 2;
       const pw = p.offsetWidth, ph = p.offsetHeight;
       const x = c * cw + (cw - pw) / 2 + (jx - 0.5) * Math.max(0, cw - pw) * 0.7;
       const y = row * ch + (ch - ph) / 2 + (jy - 0.5) * Math.max(0, ch - ph) * 0.7 + (c === 1 ? -12 : 10);
