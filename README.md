@@ -26,7 +26,7 @@ Drop these into `assets/photos/` (square crops look best). Until a file exists, 
 
 | file | used for |
 |---|---|
-| `profile.jpg` | About card (currently your GitHub avatar) |
+| `profile.jpg` | About card and link previews |
 | `singapore-india-hackathon.jpg` | Singapore-India Hackathon 2026 |
 | `sih-2025.jpg` | Smart India Hackathon 2025 |
 | `sih-2024.jpg` | Smart India Hackathon 2024 |
