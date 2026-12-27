@@ -245,14 +245,14 @@ window.SITE = {
     source: "https://news.smu.edu.sg/news/2026/11/18/singapore-india-hackathon-2026-names-four-winning-ideas-better-future",
   },
 
-  /* photo: file in assets/photos/. Missing files show a placeholder. */
+  /* photo: file in assets/photos/ (missing files show a placeholder). pos: which part of the photo stays in the square crop. */
   wins: [
-    { title: "Singapore-India Hackathon", year: "2026", detail: "1st · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", icon: "🏆" },
-    { title: "Smart India Hackathon", year: "2025", detail: "Winner · Vestigo · NTRO PS25239", photo: "assets/photos/sih-2025.jpg", icon: "🥇" },
-    { title: "Smart India Hackathon", year: "2024", detail: "Winner · PS1789 · Bhopal", photo: "assets/photos/sih-2024.jpg", icon: "🥇" },
-    { title: "CKAD", year: "2026", detail: "Certified Kubernetes Application Developer · CNCF", photo: "assets/photos/ckad.jpg", icon: "☸️" },
-    { title: "ACM India Summer School", year: "2025", detail: "Top 40 in India · IIT Gandhinagar", photo: "assets/photos/acm-summer-school.jpg", icon: "🎓" },
-    { title: "Point Blank", year: "Lead", detail: "Bengaluru's top tech community", photo: "assets/photos/pointblank.jpg", icon: "⚡" },
+    { title: "Singapore-India Hackathon", year: "2026", detail: "1st · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", pos: "50% 85%", icon: "🏆" },
+    { title: "Smart India Hackathon", year: "2025", detail: "Winner · Vestigo · NTRO PS25239", photo: "assets/photos/sih-2025.jpg", pos: "50% 90%", icon: "🥇" },
+    { title: "Smart India Hackathon", year: "2024", detail: "Winner · PS1789 · Bhopal", photo: "assets/photos/sih-2024.jpg", pos: "45% 50%", icon: "🥇" },
+    { title: "CKAD", year: "2026", detail: "Certified Kubernetes Application Developer · CNCF", photo: "assets/photos/ckad.jpg", pos: "50% 50%", icon: "☸️" },
+    { title: "ACM India Summer School", year: "2025", detail: "Top 40 in India · IIT Gandhinagar", photo: "assets/photos/acm-summer-school.jpg", pos: "50% 72%", icon: "🎓" },
+    { title: "Point Blank", year: "Lead", detail: "Bengaluru's top tech community", photo: "assets/photos/pointblank.jpg", pos: "50% 30%", icon: "⚡" },
   ],
 
   achievements: [

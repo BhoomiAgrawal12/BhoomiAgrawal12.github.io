@@ -185,7 +185,7 @@
       <span class="polaroid__tape"></span>
       <div class="polaroid__img">
         <div class="polaroid__ph"><span>${w.icon}</span></div>
-        <img src="${w.photo}" alt="${w.title} ${w.year}" loading="lazy" draggable="false" onerror="this.remove()" />
+        <img src="${w.photo}" alt="${w.title} ${w.year}" loading="lazy" draggable="false" style="object-position:${w.pos || "50% 50%"}" onerror="this.remove()" />
       </div>
       <figcaption>
         <div class="polaroid__cap">${w.title}</div>
