@@ -31,7 +31,6 @@ Drop these into `assets/photos/` (square crops look best). Until a file exists, 
 | `sih-2025.jpg` | Smart India Hackathon 2025 |
 | `sih-2024.jpg` | Smart India Hackathon 2024 |
 | `acm-summer-school.jpg` | ACM India Summer School |
-| `chess.jpg` | Chess |
 | `pointblank.jpg` | Point Blank |
 | `aventus.jpg` | Aventus 3.0 |
 | `cellverse.jpg` | CellVerse |

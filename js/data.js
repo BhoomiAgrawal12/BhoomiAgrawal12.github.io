@@ -254,7 +254,6 @@ window.SITE = {
     { title: "Smart India Hackathon", year: "2024", detail: "Winner · PS1789 · Bhopal", photo: "assets/photos/sih-2024.jpg", icon: "🥇" },
     { title: "HackToFuture 2.0", year: "2024", detail: "Winner · SJEC Mangaluru", photo: "assets/photos/hacktofuture.jpg", icon: "🚀" },
     { title: "ACM India Summer School", year: "2025", detail: "Top 40 in India · IIT Gandhinagar", photo: "assets/photos/acm-summer-school.jpg", icon: "🎓" },
-    { title: "State-level Chess", year: "2×", detail: "Thinks several moves ahead", photo: "assets/photos/chess.jpg", icon: "♞" },
     { title: "Point Blank", year: "Lead", detail: "Bengaluru's top tech community", photo: "assets/photos/pointblank.jpg", icon: "⚡" },
   ],
 
