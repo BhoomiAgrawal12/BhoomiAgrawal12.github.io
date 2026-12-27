@@ -193,7 +193,25 @@
       </figcaption>
     </figure>`;
   }).join("") + `<span class="board__hint">↻ drag the polaroids</span>`;
-  $("#achv").innerHTML = D.achievements.map((a) => `<li class="card reveal"><b>${a.k}</b><span>${a.v}</span></li>`).join("");
+  $("#achv").innerHTML = D.achievements.map((a) => a.url
+    ? `<li class="card reveal"><a href="${a.url}" target="_blank" rel="noopener"><b>${a.k} <span class="achv__arr">↗</span></b><span>${a.v}</span></a></li>`
+    : `<li class="card reveal"><b>${a.k}</b><span>${a.v}</span></li>`).join("");
+
+  // hackathon hat-trick: three wins on a path, oldest to newest
+  $("#hattrick").innerHTML = `
+    <div class="hattrick__head">
+      <div class="hattrick__n">${D.hattrick.length}×</div>
+      <p><b>Hackathon hat-trick.</b><span>Three wins in three years, from Bhopal to Singapore.</span></p>
+    </div>
+    <ol class="hattrick__path">${D.hattrick.map((h) => `
+      <li>
+        <span class="hattrick__dot">🏆</span>
+        <span class="hattrick__year mono">${h.year}</span>
+        <b>${h.title}</b>
+        <span class="hattrick__what">${h.what}</span>
+        <span class="hattrick__where mono">${h.where}${h.url ? ` · <a href="${h.url}" target="_blank" rel="noopener">post ↗</a>` : ""}</span>
+      </li>`).join("")}
+    </ol>`;
 
   // blogs
   const blogCover = svg(`

@@ -216,6 +216,13 @@ window.SITE = {
     ],
   },
 
+  /* the hackathon hat-trick, oldest first */
+  hattrick: [
+    { year: "2024", title: "Smart India Hackathon", where: "Bhopal", what: "Winner · PS1789" },
+    { year: "2025", title: "Smart India Hackathon", where: "Grand finale · NTRO", what: "Winner · Vestigo (PS25239)", url: "https://www.linkedin.com/posts/bhoomi-agrawal_sih2025-smartindiahackathon-winner-ugcPost-7405861356698009600-Wwhb/" },
+    { year: "2026", title: "Singapore-India Hackathon", where: "SMU, Singapore", what: "Winner · FinTech/InsurTech", url: "https://www.linkedin.com/feed/update/urn:li:activity:7529491391975116801/" },
+  ],
+
   /* photo: file in assets/photos/. Missing files show a placeholder. */
   wins: [
     { title: "Singapore-India Hackathon", year: "2026", detail: "Winner · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", icon: "🏆" },
@@ -230,7 +237,6 @@ window.SITE = {
     { k: "CKAD", v: "Certified Kubernetes Application Developer · CNCF" },
     { k: "LiFT Scholar", v: "Shubhra Kar Linux Foundation Training Scholarship" },
     { k: "ACM India", v: "Summer School 2025 · AI for Social Good · top 40 nationally" },
-    { k: "3× Winner", v: "Singapore-India Hackathon '26, Smart India Hackathon '25 & '24" },
     { k: "SGPA 9.32", v: "B.E. Computer Science · Dayananda Sagar College of Engineering" },
   ],
 

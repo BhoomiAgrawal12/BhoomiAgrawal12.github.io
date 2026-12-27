@@ -637,3 +637,33 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .dayline i { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, 0.1); min-height: 4px; }
 .dayline i.on { background: var(--lime); box-shadow: 0 0 12px rgba(var(--lime-rgb), 0.6); }
 .dayline__axis { display: flex; justify-content: space-between; font: 10px var(--f-mono); color: var(--dim); margin-top: -12px; margin-bottom: 14px; }
+
+/* hackathon hat-trick strip */
+.hattrick { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: 28px; padding: clamp(24px, 3vw, 36px); }
+.hattrick__head { display: flex; align-items: center; gap: 18px; }
+.hattrick__n { font: 800 clamp(72px, 9vw, 128px)/0.85 var(--f-display); letter-spacing: -0.05em; color: var(--lime); }
+.hattrick__head p { display: grid; gap: 4px; max-width: 240px; }
+.hattrick__head b { white-space: nowrap; }
+.hattrick__head b { font: 700 22px/1.1 var(--f-display); letter-spacing: -0.02em; }
+.hattrick__head span { color: var(--muted); font-size: 14px; }
+.hattrick__path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
+.hattrick__path::before { content: ""; position: absolute; left: 22px; right: calc((100% - 32px) / 3 - 22px); top: 21px; height: 1px; background: linear-gradient(90deg, var(--violet), var(--lime)); opacity: 0.6; }
+.hattrick__path li { position: relative; display: grid; gap: 3px; align-content: start; }
+.hattrick__dot { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line-2); font-size: 20px; margin-bottom: 10px; position: relative; }
+.hattrick__path li:last-child .hattrick__dot { border-color: var(--lime); box-shadow: 0 0 22px rgba(var(--lime-rgb), 0.35); }
+.hattrick__year { color: var(--lime); }
+.hattrick__path b { font: 700 18px/1.2 var(--f-display); letter-spacing: -0.01em; }
+.hattrick__what { color: var(--text); font-size: 14px; }
+.hattrick__where { color: var(--muted); font-size: 12px; }
+.hattrick__where a { color: var(--violet); }
+.hattrick__where a:hover { color: var(--lime); }
+.achv a { display: grid; gap: 2px; }
+.achv__arr { font-size: 14px; color: var(--muted); transition: color .3s; }
+.achv a:hover .achv__arr { color: var(--lime); }
+@media (max-width: 1100px) { .hattrick { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .hattrick__path { grid-template-columns: 1fr; gap: 20px; }
+  .hattrick__path::before { left: 21px; right: auto; top: 22px; bottom: 22px; width: 1px; height: auto; background: linear-gradient(var(--violet), var(--lime)); }
+  .hattrick__path li { grid-template-columns: 44px 1fr; column-gap: 14px; }
+  .hattrick__dot { grid-row: span 4; margin-bottom: 0; }
+}
