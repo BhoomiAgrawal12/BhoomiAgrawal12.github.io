@@ -372,12 +372,18 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .proj-arrow:hover:not(:disabled) { background: var(--lime); color: #0a0a0a; border-color: var(--lime); }
 .proj-arrow:disabled { opacity: 0.3; cursor: default; }
 .projects__hint { margin: 14px 0 0; color: var(--dim); }
+/* the slider sits inside the page container, so it lines up with every other section;
+   its edges fade only on the side where more cards are hidden */
 .projects__track {
-  --start: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
-  display: flex; gap: 22px; padding: 8px var(--gutter) 28px var(--start);
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--start);
+  --fade-l: 0px; --fade-r: 72px;
+  display: flex; gap: 22px; padding: 8px 0 28px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
   scrollbar-width: none; cursor: grab; outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
 }
+.projects__track.is-scrolled { --fade-l: 56px; }
+.projects__track.at-end { --fade-r: 0px; }
 .projects__track::-webkit-scrollbar { display: none; }
 .projects__track:focus-visible { box-shadow: inset 0 0 0 1px var(--lime); }
 .projects__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }

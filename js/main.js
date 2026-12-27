@@ -600,6 +600,8 @@
       $("#projBar").style.transform = `scaleX(${Math.max(1 / n, max > 0 ? x / max : 1)})`;
       prev.disabled = x <= 2;
       next.disabled = x >= max - 2;
+      track.classList.toggle("is-scrolled", x > 2);
+      track.classList.toggle("at-end", x >= max - 2);
     }
     const go = (dir) => track.scrollBy({ left: dir * stepSize(), behavior: reduced ? "auto" : "smooth" });
     prev.addEventListener("click", () => go(-1));
