@@ -21,7 +21,7 @@ window.SITE = {
 
   socials: [
     { label: "GitHub", handle: "@BhoomiAgrawal12", url: "https://github.com/BhoomiAgrawal12" },
-    { label: "LinkedIn", handle: "in/bhoomi-agrawal", url: "https://www.linkedin.com/in/bhoomi-agrawal/" },
+    { label: "LinkedIn", handle: "in/bhoomi-agrawal", url: "https://www.linkedin.com/in/bhoomi-agrawal-910708287/" },
     { label: "dev.to", handle: "@bhoomi_agrawal", url: "https://dev.to/bhoomi_agrawal_d99bf7a78e" },
     { label: "X / Twitter", handle: "@Bhoomi_Ag12", url: "https://x.com/Bhoomi_Ag12" },
     { label: "LeetCode", handle: "Bhoomi__Agrawal", url: "https://leetcode.com/u/Bhoomi__Agrawal" },
@@ -107,7 +107,7 @@ window.SITE = {
       blurb: "Finds cryptographic algorithms inside stripped, multi-architecture firmware with no source code. Ghidra and QEMU extract control-flow graphs, and a GNN-LSTM classifies them.",
       metric: "89% accuracy",
       tags: ["PyTorch", "GNN", "Ghidra", "QEMU", "LightGBM"],
-      url: "https://github.com/BhoomiAgrawal12/vestigo",
+      url: "https://github.com/pointblank-club/vestigo",
       visual: "graph",
       accent: "lime",
     },
