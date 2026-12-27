@@ -664,7 +664,7 @@
   <span class="v">neofetch</span>      system info           <span class="v">sudo hire-bhoomi</span>
   <span class="v">clear</span> · <span class="v">exit</span>`),
       whoami: () => print(`<span class="c">bhoomi agrawal</span> — AI engineer @ Vel Labs. Voice agents, RAG, privacy-first ML, backends.
-3× hackathon winner · open-source contributor (mesa, kubeflow) · 2× state-level chess player.
+6× hackathon winner (incl. Singapore-India 2026) · open-source contributor (mesa, kubeflow) · 2× state-level chess player.
 Curious by default. Finishes what she starts.`),
       ls: () => print(Object.keys(sections).filter((k, i, a) => a.findIndex((x) => sections[x] === sections[k]) === i).map((s) => `<span class="v">${s}/</span>`).join("  ")),
       cd: (arg) => {
