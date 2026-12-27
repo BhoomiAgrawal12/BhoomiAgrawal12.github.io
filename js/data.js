@@ -255,10 +255,11 @@ window.SITE = {
     { title: "HackToFuture 2.0", year: "2024", detail: "Winner · SJEC Mangaluru", photo: "assets/photos/hacktofuture.jpg", icon: "🚀" },
     { title: "ACM India Summer School", year: "2025", detail: "Top 40 in India · IIT Gandhinagar", photo: "assets/photos/acm-summer-school.jpg", icon: "🎓" },
     { title: "State-level Chess", year: "2×", detail: "Thinks several moves ahead", photo: "assets/photos/chess.jpg", icon: "♞" },
-    { title: "Point Blank", year: "Lead", detail: "Leading DSCE's tech community", photo: "assets/photos/pointblank.jpg", icon: "⚡" },
+    { title: "Point Blank", year: "Lead", detail: "Bengaluru's top tech community", photo: "assets/photos/pointblank.jpg", icon: "⚡" },
   ],
 
   achievements: [
+    { k: "Point Blank Lead", v: "Leading Point Blank, Bengaluru's top tech community" },
     { k: "CKAD", v: "Certified Kubernetes Application Developer · CNCF" },
     { k: "LiFT Scholar", v: "Shubhra Kar Linux Foundation Training Scholarship" },
     { k: "ACM India", v: "Summer School 2025 · AI for Social Good · top 40 nationally" },
