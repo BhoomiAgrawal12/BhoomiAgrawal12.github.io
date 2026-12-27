@@ -197,19 +197,20 @@
     ? `<li class="card reveal"><a href="${a.url}" target="_blank" rel="noopener"><b>${a.k} <span class="achv__arr">↗</span></b><span>${a.v}</span></a></li>`
     : `<li class="card reveal"><b>${a.k}</b><span>${a.v}</span></li>`).join("");
 
-  // hackathon hat-trick: three wins on a path, oldest to newest
+  // every hackathon win on one path, oldest to newest
   $("#hattrick").innerHTML = `
     <div class="hattrick__head">
       <div class="hattrick__n">${D.hackathons.length}×</div>
-      <p><b>Hackathon hat-trick.</b><span>Three wins in three years, from Bhopal to Singapore.</span></p>
+      <p><b>Hackathon winner.</b><span>${D.hackathons.length} wins since 2024, including a Smart India → Singapore hat-trick.</span></p>
     </div>
     <ol class="hattrick__path">${D.hackathons.map((h) => `
-      <li>
+      <li class="${h.sih ? "is-sih" : ""}">
         <span class="hattrick__dot">🏆</span>
         <span class="hattrick__year mono">${h.year}</span>
         <b>${h.title}</b>
         <span class="hattrick__what">${h.what}</span>
         <span class="hattrick__where mono">${h.where}${h.url ? ` · <a href="${h.url}" target="_blank" rel="noopener">post ↗</a>` : ""}</span>
+        ${h.sih ? '<span class="hattrick__tag mono">hat-trick</span>' : ""}
       </li>`).join("")}
     </ol>`;
 

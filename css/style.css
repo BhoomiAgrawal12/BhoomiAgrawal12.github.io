@@ -639,16 +639,16 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .dayline i.on { background: var(--lime); box-shadow: 0 0 12px rgba(var(--lime-rgb), 0.6); }
 .dayline__axis { display: flex; justify-content: space-between; font: 10px var(--f-mono); color: var(--dim); margin-top: -12px; margin-bottom: 14px; }
 
-/* hackathon hat-trick strip */
-.hattrick { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: 28px; padding: clamp(24px, 3vw, 36px); }
+/* hackathon wins timeline */
+.hattrick { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 3vw, 40px); margin-bottom: 28px; padding: clamp(24px, 3vw, 36px); }
 .hattrick__head { display: flex; align-items: center; gap: 18px; }
 .hattrick__n { font: 800 clamp(72px, 9vw, 128px)/0.85 var(--f-display); letter-spacing: -0.05em; color: var(--lime); }
-.hattrick__head p { display: grid; gap: 4px; max-width: 240px; }
+.hattrick__head p { display: grid; gap: 4px; max-width: 360px; }
 .hattrick__head b { white-space: nowrap; }
 .hattrick__head b { font: 700 22px/1.1 var(--f-display); letter-spacing: -0.02em; }
 .hattrick__head span { color: var(--muted); font-size: 14px; }
-.hattrick__path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
-.hattrick__path::before { content: ""; position: absolute; left: 22px; right: calc((100% - 32px) / 3 - 22px); top: 21px; height: 1px; background: linear-gradient(90deg, var(--violet), var(--lime)); opacity: 0.6; }
+.hattrick__path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; position: relative; }
+.hattrick__path::before { content: ""; position: absolute; left: 22px; right: calc((100% - 80px) / 6 - 22px); top: 21px; height: 1px; background: linear-gradient(90deg, var(--violet), var(--lime)); opacity: 0.6; }
 .hattrick__path li { position: relative; display: grid; gap: 3px; align-content: start; }
 .hattrick__dot { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--line-2); font-size: 20px; margin-bottom: 10px; position: relative; }
 .hattrick__path li:last-child .hattrick__dot { border-color: var(--lime); box-shadow: 0 0 22px rgba(var(--lime-rgb), 0.35); }
@@ -658,13 +658,20 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .hattrick__where { color: var(--muted); font-size: 12px; }
 .hattrick__where a { color: var(--violet); }
 .hattrick__where a:hover { color: var(--lime); }
+.hattrick__tag { justify-self: start; margin-top: 6px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(var(--violet-rgb), 0.4); }
+.hattrick__path li.is-sih .hattrick__dot { border-color: rgba(var(--violet-rgb), 0.55); }
 .achv a { display: grid; gap: 2px; }
 .achv__arr { font-size: 14px; color: var(--muted); transition: color .3s; }
 .achv a:hover .achv__arr { color: var(--lime); }
-@media (max-width: 1100px) { .hattrick { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .hattrick__path { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  .hattrick__path::before { display: none; }
+}
 @media (max-width: 640px) {
   .hattrick__path { grid-template-columns: 1fr; gap: 20px; }
-  .hattrick__path::before { left: 21px; right: auto; top: 22px; bottom: 22px; width: 1px; height: auto; background: linear-gradient(var(--violet), var(--lime)); }
+  .hattrick__path::before { display: block; left: 21px; right: auto; top: 22px; bottom: 22px; width: 1px; height: auto; background: linear-gradient(var(--violet), var(--lime)); }
   .hattrick__path li { grid-template-columns: 44px 1fr; column-gap: 14px; }
-  .hattrick__dot { grid-row: span 4; margin-bottom: 0; }
+  .hattrick__dot { grid-row: span 5; margin-bottom: 0; }
+  .hattrick__path b { font-size: 16px; overflow-wrap: anywhere; }
+  .hattrick__path li > * { min-width: 0; }
 }
