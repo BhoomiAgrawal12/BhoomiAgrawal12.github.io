@@ -200,10 +200,10 @@
   // hackathon hat-trick: three wins on a path, oldest to newest
   $("#hattrick").innerHTML = `
     <div class="hattrick__head">
-      <div class="hattrick__n">${D.hattrick.length}×</div>
+      <div class="hattrick__n">${D.hackathons.length}×</div>
       <p><b>Hackathon hat-trick.</b><span>Three wins in three years, from Bhopal to Singapore.</span></p>
     </div>
-    <ol class="hattrick__path">${D.hattrick.map((h) => `
+    <ol class="hattrick__path">${D.hackathons.map((h) => `
       <li>
         <span class="hattrick__dot">🏆</span>
         <span class="hattrick__year mono">${h.year}</span>
@@ -412,17 +412,22 @@
   // scatter polaroids over a 3-column grid sized to the board (until someone drags one)
   function layoutBoard() {
     const board = $("#board");
-    const ps = $$(".polaroid", board).filter((p) => !p.dataset.moved);
-    if (!ps.length || window.matchMedia("(max-width: 640px)").matches) return;
+    const ps = $$(".polaroid", board);
+    if (!ps.length) return;
+    if (window.matchMedia("(max-width: 640px)").matches) { board.style.height = ""; return; }
     const r = rng(42);
     const cols = 3, rows = Math.ceil(ps.length / cols);
+    const tallest = Math.max(...ps.map((p) => p.offsetHeight));
+    board.style.height = rows * (tallest + 24) + 40 + "px";
     const bw = board.clientWidth, bh = board.clientHeight;
     const cw = bw / cols, ch = bh / rows;
     ps.forEach((p, i) => {
+      const jx = r(), jy = r();
+      if (p.dataset.moved) return;
       const c = i % cols, row = Math.floor(i / cols);
       const pw = p.offsetWidth, ph = p.offsetHeight;
-      const x = c * cw + (cw - pw) / 2 + (r() - 0.5) * Math.max(0, cw - pw) * 0.7;
-      const y = row * ch + (ch - ph) / 2 + (r() - 0.5) * Math.max(0, ch - ph) * 0.7 + (c === 1 ? -12 : 10);
+      const x = c * cw + (cw - pw) / 2 + (jx - 0.5) * Math.max(0, cw - pw) * 0.7;
+      const y = row * ch + (ch - ph) / 2 + (jy - 0.5) * Math.max(0, ch - ph) * 0.7 + (c === 1 ? -12 : 10);
       p.style.left = Math.round(Math.max(8, Math.min(bw - pw - 8, x))) + "px";
       p.style.top = Math.round(Math.max(14, Math.min(bh - ph - 30, y))) + "px";
     });

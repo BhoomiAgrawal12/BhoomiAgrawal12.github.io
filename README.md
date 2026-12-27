@@ -33,6 +33,9 @@ Drop these into `assets/photos/` (square crops look best). Until a file exists, 
 | `acm-summer-school.jpg` | ACM India Summer School |
 | `chess.jpg` | Chess |
 | `pointblank.jpg` | Point Blank |
+| `aventus.jpg` | Aventus 3.0 |
+| `cellverse.jpg` | CellVerse |
+| `hacktofuture.jpg` | HackToFuture 2.0 |
 
 To add another polaroid, add an entry to `wins` in `data.js`.
 

@@ -216,18 +216,24 @@ window.SITE = {
     ],
   },
 
-  /* the hackathon hat-trick, oldest first */
-  hattrick: [
-    { year: "2024", title: "Smart India Hackathon", where: "Bhopal", what: "Winner · PS1789" },
-    { year: "2025", title: "Smart India Hackathon", where: "Grand finale · NTRO", what: "Winner · Vestigo (PS25239)", url: "https://www.linkedin.com/posts/bhoomi-agrawal_sih2025-smartindiahackathon-winner-ugcPost-7405861356698009600-Wwhb/" },
-    { year: "2026", title: "Singapore-India Hackathon", where: "SMU, Singapore", what: "Winner · FinTech/InsurTech", url: "https://www.linkedin.com/feed/update/urn:li:activity:7529491391975116801/" },
+  /* every hackathon win, oldest first. sih: part of the Smart India → Singapore hat-trick */
+  hackathons: [
+    { year: "2024", title: "HackToFuture 2.0", where: "SJEC, Mangaluru", what: "Winner · 36 hrs · 1,600+ registrations" },
+    { year: "2024", title: "Smart India Hackathon", where: "Bhopal", what: "Winner · PS1789", sih: true },
+    { year: "2025", title: "CellVerse", where: "CellStrat, Bengaluru", what: "Winner · healthcare AI · top 25 teams" },
+    { year: "2025", title: "Aventus 3.0", where: "DSCE, Bengaluru", what: "Winner · 24-hr national hackathon" },
+    { year: "2025", title: "Smart India Hackathon", where: "Grand finale · NTRO", what: "Winner · Vestigo (PS25239)", url: "https://www.linkedin.com/posts/bhoomi-agrawal_sih2025-smartindiahackathon-winner-ugcPost-7405861356698009600-Wwhb/", sih: true },
+    { year: "2026", title: "Singapore-India Hackathon", where: "SMU, Singapore", what: "1st · FinTech & InsurTech", url: "https://www.linkedin.com/feed/update/urn:li:activity:7529491391975116801/", sih: true },
   ],
 
   /* photo: file in assets/photos/. Missing files show a placeholder. */
   wins: [
-    { title: "Singapore-India Hackathon", year: "2026", detail: "Winner · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", icon: "🏆" },
+    { title: "Singapore-India Hackathon", year: "2026", detail: "1st · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", icon: "🏆" },
     { title: "Smart India Hackathon", year: "2025", detail: "Winner · Vestigo · NTRO PS25239", photo: "assets/photos/sih-2025.jpg", icon: "🥇" },
+    { title: "Aventus 3.0", year: "2025", detail: "Winner · DSCE national hackathon", photo: "assets/photos/aventus.jpg", icon: "⚔️" },
+    { title: "CellVerse", year: "2025", detail: "Winner · CellStrat healthcare AI", photo: "assets/photos/cellverse.jpg", icon: "🧬" },
     { title: "Smart India Hackathon", year: "2024", detail: "Winner · PS1789 · Bhopal", photo: "assets/photos/sih-2024.jpg", icon: "🥇" },
+    { title: "HackToFuture 2.0", year: "2024", detail: "Winner · SJEC Mangaluru", photo: "assets/photos/hacktofuture.jpg", icon: "🚀" },
     { title: "ACM India Summer School", year: "2025", detail: "Top 40 in India · IIT Gandhinagar", photo: "assets/photos/acm-summer-school.jpg", icon: "🎓" },
     { title: "State-level Chess", year: "2×", detail: "Thinks several moves ahead", photo: "assets/photos/chess.jpg", icon: "♞" },
     { title: "Point Blank", year: "Lead", detail: "Leading DSCE's tech community", photo: "assets/photos/pointblank.jpg", icon: "⚡" },
