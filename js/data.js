@@ -226,6 +226,25 @@ window.SITE = {
     { year: "2026", title: "Singapore-India Hackathon", where: "SMU, Singapore", what: "1st · FinTech & InsurTech", url: "https://www.linkedin.com/feed/update/urn:li:activity:7529491391975116801/", sih: true },
   ],
 
+  /* how selective the Singapore-India Hackathon 2026 win was, from Smart India Hackathon entry to champion */
+  sgFunnel: {
+    steps: [
+      { n: 826635, label: "submitted ideas to Smart India Hackathon at institute level" },
+      { n: 400000, approx: true, label: "cleared the internal round" },
+      { n: 8160, label: "national finalists, SIH 2025" },
+      { n: 1500, approx: true, label: "SIH winners invited to the Singapore-India Hackathon" },
+      { n: 60, label: "picked from India after evaluations and interviews" },
+      { n: 12, label: "international grand champions across 4 tracks", you: true },
+    ],
+    facts: [
+      { v: "1 of 60", k: "students sent from India to Singapore" },
+      { v: "₹10L", k: "prize money, 1st in FinTech & InsurTech" },
+      { v: "55", k: "institutes across Singapore & India" },
+      { v: "20", k: "mixed-country teams, 4 track winners" },
+    ],
+    source: "https://news.smu.edu.sg/news/2026/11/18/singapore-india-hackathon-2026-names-four-winning-ideas-better-future",
+  },
+
   /* photo: file in assets/photos/. Missing files show a placeholder. */
   wins: [
     { title: "Singapore-India Hackathon", year: "2026", detail: "1st · FinTech/InsurTech · Singapore", photo: "assets/photos/singapore-india-hackathon.jpg", icon: "🏆" },

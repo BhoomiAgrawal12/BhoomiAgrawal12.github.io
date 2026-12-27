@@ -214,6 +214,35 @@
       </li>`).join("")}
     </ol>`;
 
+  // Singapore-India Hackathon selection funnel. Bars use a log scale so the last step stays visible.
+  (function funnel() {
+    const F = D.sgFunnel, steps = F.steps;
+    const top = Math.log(steps[0].n), bottom = Math.log(steps[steps.length - 1].n);
+    const width = (n) => (6 + 94 * (Math.log(n) - bottom) / (top - bottom)).toFixed(1);
+    const champs = steps[steps.length - 1].n;
+    const pct = (champs / steps[0].n) * 100;
+    $("#funnel").innerHTML = `
+      <div class="funnel__story">
+        <p class="card__label mono">how rare is the Singapore win?</p>
+        <div class="funnel__pct"><span data-count="${pct.toFixed(5)}" data-decimals="5">${pct.toFixed(5)}</span>%</div>
+        <p class="funnel__lead">Of <b>${steps[0].n.toLocaleString("en-IN")}</b> students who entered Smart India Hackathon,
+          only <b>${champs}</b> became international champions at the Singapore-India Hackathon 2026. My team, Point Blank, was one of them.</p>
+        <div class="funnel__facts">${F.facts.map((f) => `<div class="funnel__fact"><b>${f.v}</b><span>${f.k}</span></div>`).join("")}</div>
+      </div>
+      <div>
+        <ol class="funnel__steps">${steps.map((s) => `
+          <li class="funnel__row${s.you ? " is-you" : ""}">
+            <div class="funnel__top">
+              <span class="funnel__n">${s.approx ? '<span class="funnel__approx">~</span>' : ""}<span data-count="${s.n}" data-locale="en-IN">${s.n.toLocaleString("en-IN")}</span>${s.you ? '<span class="funnel__you">us</span>' : ""}</span>
+              <span class="funnel__l">${s.label}</span>
+            </div>
+            <div class="funnel__bar"><i style="--w:${width(s.n)}%"></i></div>
+          </li>`).join("")}
+        </ol>
+        <p class="funnel__note mono">bars on a log scale · sources: SIH figures &amp; <a href="${F.source}" target="_blank" rel="noopener">SMU ↗</a></p>
+      </div>`;
+  })();
+
   // blogs
   const blogCover = svg(`
     <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.08)"/></pattern></defs>
@@ -611,9 +640,10 @@
   ======================================================= */
   function countUp(el) {
     const to = parseFloat(el.dataset.count), dec = +el.dataset.decimals || 0;
-    if (!animate) { el.textContent = to.toFixed(dec); return; }
+    const show = (v) => el.dataset.locale ? Math.round(v).toLocaleString(el.dataset.locale) : v.toFixed(dec);
+    if (!animate) { el.textContent = show(to); return; }
     const o = { v: 0 };
-    gsap.to(o, { v: to, duration: 1.6, ease: "power3.out", onUpdate: () => (el.textContent = o.v.toFixed(dec)) });
+    gsap.to(o, { v: to, duration: 1.6, ease: "power3.out", onUpdate: () => (el.textContent = show(o.v)) });
   }
 
   /* =======================================================
@@ -782,6 +812,9 @@ Curious by default. Finishes what she starts.`),
     // experience rail + active nodes
     gsap.to("#railFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#timeline", start: "top 65%", end: "bottom 65%", scrub: true } });
     $$(".job").forEach((j) => ScrollTrigger.create({ trigger: j, start: "top 65%", onEnter: () => j.classList.add("is-active"), onLeaveBack: () => j.classList.remove("is-active") }));
+
+    // funnel bars grow in, one stage after another
+    gsap.fromTo(".funnel__bar i", { scaleX: 0 }, { scaleX: 1, duration: 1.3, stagger: 0.14, ease: "expo.out", scrollTrigger: { trigger: "#funnel", start: "top 75%" } });
 
     // git log types in line by line
     gsap.from(".gl, .gl-end", { opacity: 0, x: -14, duration: 0.5, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: "#gitlog", start: "top 75%" } });

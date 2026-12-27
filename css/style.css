@@ -675,3 +675,35 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
   .hattrick__path b { font-size: 16px; overflow-wrap: anywhere; }
   .hattrick__path li > * { min-width: 0; }
 }
+
+/* Singapore-India Hackathon selection funnel */
+.funnel { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-bottom: 28px; padding: clamp(24px, 3vw, 40px); }
+.funnel__pct { font: 800 clamp(34px, 12.5cqi, 92px)/0.9 var(--f-display); letter-spacing: -0.05em; color: var(--lime); margin: 12px 0 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.funnel__story { container-type: inline-size; min-width: 0; }
+.funnel__lead { color: var(--muted); max-width: 460px; }
+.funnel__lead b { color: var(--text); font-weight: 600; }
+.funnel__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.funnel__fact { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--bg-2); border: 1px solid var(--line); }
+.funnel__fact b { display: block; font: 800 24px/1 var(--f-display); letter-spacing: -0.03em; }
+.funnel__fact:nth-child(odd) b { color: var(--violet); }
+.funnel__fact span { display: block; margin-top: 6px; font: 11.5px/1.4 var(--f-mono); color: var(--muted); }
+.funnel__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.funnel__row { display: grid; gap: 7px; }
+.funnel__top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.funnel__n { flex: none; font: 700 20px var(--f-display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.funnel__l { font: 12px/1.4 var(--f-mono); color: var(--muted); text-align: right; }
+.funnel__bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+.funnel__bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; transform-origin: left; background: linear-gradient(90deg, var(--violet), rgba(var(--violet-rgb), 0.45)); }
+.funnel__row.is-you .funnel__n, .funnel__row.is-you .funnel__l { color: var(--lime); }
+.funnel__row.is-you .funnel__bar i { background: var(--lime); box-shadow: 0 0 14px rgba(var(--lime-rgb), 0.6); }
+.funnel__you { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--lime); color: #0a0a0a; font: 700 10px var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 3px; }
+.funnel .funnel__note { margin: 18px 0 0; color: var(--dim); font-size: 11px; }
+.funnel__note a { color: var(--muted); }
+.funnel__note a:hover { color: var(--lime); }
+@media (max-width: 1100px) { .funnel { grid-template-columns: minmax(0, 1fr); } }
+.funnel__approx { font-family: var(--f-body); font-weight: 500; color: var(--muted); margin-right: 1px; }
+@media (max-width: 640px) {
+  .funnel__top { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .funnel__l { text-align: left; }
+  .funnel__fact b { font-size: 20px; }
+}
