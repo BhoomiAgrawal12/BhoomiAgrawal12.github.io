@@ -504,7 +504,12 @@
   ======================================================= */
   let lenis = null;
   if (animate && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis = new Lenis({
+      duration: 1.15, smoothWheel: true,
+      // sideways gestures over the project slider scroll the slider, not the page
+      virtualScroll: ({ deltaX, deltaY, event }) =>
+        !(event.type === "wheel" && event.target.closest && event.target.closest("#projTrack") && (event.shiftKey || Math.abs(deltaX) > Math.abs(deltaY))),
+    });
     lenis.on("scroll", (e) => { ScrollTrigger.update(); onScroll(e.scroll); });
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -540,6 +545,59 @@
     }
     rows.forEach((r) => { if (r.dir < 0) r.x = -r.track.scrollWidth / 4; });
     requestAnimationFrame(frame);
+  })();
+
+  /* =======================================================
+     PROJECT SLIDER: native horizontal scroll + drag + arrows
+  ======================================================= */
+  (function slider() {
+    const track = $("#projTrack"), prev = $("#projPrev"), next = $("#projNext");
+    const n = D.projects.length;
+    const stepSize = () => {
+      const card = $(".proj", track);
+      return card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 22);
+    };
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    function update() {
+      const x = track.scrollLeft, max = maxScroll();
+      const idx = x >= max - 2 ? n : Math.min(n, Math.round(x / stepSize()) + 1);
+      $("#projIdx").textContent = String(idx).padStart(2, "0");
+      $("#projBar").style.transform = `scaleX(${Math.max(1 / n, max > 0 ? x / max : 1)})`;
+      prev.disabled = x <= 2;
+      next.disabled = x >= max - 2;
+    }
+    const go = (dir) => track.scrollBy({ left: dir * stepSize(), behavior: reduced ? "auto" : "smooth" });
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+
+    // shift + mouse wheel scrolls sideways
+    track.addEventListener("wheel", (e) => {
+      if (e.shiftKey && !e.deltaX && e.deltaY) { e.preventDefault(); track.scrollLeft += e.deltaY; }
+    }, { passive: false });
+
+    // click-and-drag with a mouse (touch already swipes natively)
+    let startX = 0, startScroll = 0, moved = false, down = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add("is-dragging"); }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      track.classList.remove("is-dragging");
+    });
+    // a drag should not also count as a click on a card link
+    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    update();
   })();
 
   /* =======================================================
@@ -706,10 +764,8 @@ Curious by default. Finishes what she starts.`),
     lead.innerHTML = lead.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
     gsap.to($$(".w", lead), { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: lead, start: "top 80%", end: "bottom 50%", scrub: true } });
 
-    // generic reveals (horizontal project cards handled separately)
-    const desktopPin = () => window.matchMedia("(min-width: 901px)").matches;
-    const reveals = $$(".reveal, .bento > .card").filter((el) => !(desktopPin() && el.closest("#projTrack")));
-    ScrollTrigger.batch(reveals, {
+    // generic reveals
+    ScrollTrigger.batch($$(".reveal, .bento > .card"), {
       start: "top 90%", once: true,
       onEnter: (b) => gsap.fromTo(b, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.08, overwrite: true }),
     });
@@ -720,27 +776,6 @@ Curious by default. Finishes what she starts.`),
     // experience rail + active nodes
     gsap.to("#railFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#timeline", start: "top 65%", end: "bottom 65%", scrub: true } });
     $$(".job").forEach((j) => ScrollTrigger.create({ trigger: j, start: "top 65%", onEnter: () => j.classList.add("is-active"), onLeaveBack: () => j.classList.remove("is-active") }));
-
-    // projects: horizontal scroll on desktop
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 901px)", () => {
-      const section = $("#projects"), track = $("#projTrack");
-      section.classList.add("is-pinned");
-      const dist = () => track.scrollWidth - innerWidth + 40;
-      const n = D.projects.length;
-      const tween = gsap.to(track, {
-        x: () => -dist(), ease: "none",
-        scrollTrigger: {
-          trigger: section, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
-          onUpdate: (st) => {
-            $("#projIdx").textContent = String(Math.min(n, Math.floor(st.progress * n) + 1)).padStart(2, "0");
-            $("#projBar").style.transform = `scaleX(${Math.max(1 / n, st.progress)})`;
-          },
-        },
-      });
-      gsap.fromTo(".proj, .proj__end", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: section, start: "top 70%" } });
-      return () => { section.classList.remove("is-pinned"); tween.scrollTrigger && tween.scrollTrigger.kill(); };
-    });
 
     // git log types in line by line
     gsap.from(".gl, .gl-end", { opacity: 0, x: -14, duration: 0.5, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: "#gitlog", start: "top 75%" } });

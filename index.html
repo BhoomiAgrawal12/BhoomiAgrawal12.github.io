@@ -193,10 +193,15 @@
               <span class="sec-idx mono" data-scramble>03 / projects</span>
               <h2 class="sec-title">Things I've <em>built</em>.</h2>
             </div>
-            <div class="projects__counter mono"><span id="projIdx">01</span> / <span id="projTotal">09</span><div class="projects__bar"><span id="projBar"></span></div></div>
+            <div class="projects__nav">
+              <div class="projects__counter mono"><span id="projIdx">01</span> / <span id="projTotal">09</span><div class="projects__bar"><span id="projBar"></span></div></div>
+              <button class="proj-arrow magnetic" id="projPrev" aria-label="Previous project" disabled>←</button>
+              <button class="proj-arrow magnetic" id="projNext" aria-label="Next project">→</button>
+            </div>
           </div>
+          <p class="projects__hint mono">// drag, swipe, or use the arrows</p>
         </div>
-        <div class="projects__track" id="projTrack"></div>
+        <div class="projects__track" id="projTrack" tabindex="0" aria-label="Projects, scrolls sideways"></div>
       </div>
     </section>
 
